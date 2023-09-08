@@ -25,15 +25,13 @@ You can provide your own config file (name it `private.json` since thats already
 | admin_user | string | yes | -- | Email of default admin user to seed app bootstrap with (NOTE: if bootstrapping does not find this account username/email, then it will be created every time on bootstrap.  If you don't want to use the account, then let it get created, then go in and disable it.  Deleting it will make it get RECREATED on next app invocation. |
 | admin_pass | string | yes | -- | password to go along with the default admin account - note: does not get subjected to the password complexity rules |
 | db_type | 'pg' or 'sqlite' | no | undef | You're using Postgres or Sqlite.  If not defined then app will use an in-memory sqlite database (same as used during unit tests) |
-| db_uri | string | maybe | undef | If you're using Postgres then this is needed - format `postgresql://username:password@host:port/db_name` 
-, otherwise this field isn't required.  For persistent SQLite databases, the file named 'data.db' at the same directory level will be used/created |
+| db_uri | string | maybe | undef | If you're using Postgres then this is needed - format `postgresql://username:password@host:port/db_name` , otherwise this field isn't required.  For persistent SQLite databases, the file named 'data.db' at the same directory level will be used/created |
 | cookie_name | string | no | 'mojolicious' | Name of the session cookie to save as |
 | strip_headers_to_client | array | no | undef | List of strings representing names of headers (case insensitive) to strip on response prior to sending back to client |
 | jwt_secret | string | yes | -- | Requires min of one character.  This is the string used to sign the JSON Web Tokens (JWTs) |
 | routes | object | yes | -- | Routing specs (see below) |
 | password_valid_days | number | yes | -- | Number of days a password is valid for until forced to change it |
-| password_complexity | object | yes | -- | Password complexity rules.  These rules are enforced whenever a user changes their password. 
- These rules are NOT enforced when an admin make/creates a password via the app's admin interface.  Object with fields: `min_length` (required number), `alphas` (optional numeric field for minimum number of alphabet characters), `numbers` (optional numeric field for minimum number of numbers), `specials` (optional numeric field for minimum number of non-alphanumeric chars), `spaces` (required boolean field to indicate whether whitespace allowed in password) |
+| password_complexity | object | yes | -- | Password complexity rules.  These rules are enforced whenever a user changes their password. These rules are NOT enforced when an admin make/creates a password via the app's admin interface.  Object with fields: `min_length` (required number), `alphas` (optional numeric field for minimum number of alphabet characters), `numbers` (optional numeric field for minimum number of numbers), `specials` (optional numeric field for minimum number of non-alphanumeric chars), `spaces` (required boolean field to indicate whether whitespace allowed in password) |
 | default_route | object | yes | -- | The default routing spec to fall back to if request path does not match any of the routes above |
 | test | boolean | no | undef | NOT FOR PROD USE.  Used during unit tests.  Forces app to use in-mem sqlite database. |
 | config_override | boolean | no | undef | NOT FOR PROD USE.  Used by Mojolicious in unit tests to override default config |

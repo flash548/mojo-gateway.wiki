@@ -1,6 +1,6 @@
 # Welcome to the Mojo::Gateway documentation!
 
-Mojo::Gateway is a config-file driven edge proxy for cloud environments.  This wiki is a documentation source and will offer some recipes (WIP) for various usages.
+Mojo::Gateway is a config-file driven edge authentication service for cloud environments.  This wiki is a documentation source and will offer some recipes (WIP) for various usages.
 
 ## Config File Documentation
 
@@ -10,7 +10,33 @@ You can provide your own config file (name it `private.json` since thats already
 
 ### Top Level Fields
 
-WIP
+| Field Name        | JSON Type | Required? | Default | Remarks                         |
+|-------------------|-----------|-----------|---------|---------------------------------|
+| login_page_title  | string    | no        | "Login" | HTML page title of login screen |
+| landing_page      | string    | no        | "/"     | Route to redirect to for if a default fallback/landing page is used |
+| max_login_attempts | number   | no        | undef   | If defined, number if consecutive unsuccessful login attempts before account is locked|
+| mfa_secret | string | no | undef | If defined, is the secret for MFA TOTP (mfa_issuer and mfa_key_id must also be defined) |
+| mfa_issuer | string | no | undef | If defined, is the name of the issuer to use for MFA (would appear in apps like Google Authenticator |
+| mfa_key_id | string | no | undef | If defined, is the key id of the TOTP (you can specify something like 'login_key' or something |
+| mfa_force_on_all | boolean | no | false | If true, then marks all accounts, present and future, to be MFA enabled.  Existing accounts will be forced into MFA enrollment on next login |
+| enable_logging | boolean | no | undef | If defined and truthy, then all requests/response stats will be logged to database (audit log) |
+| logging_ignore_paths | array | no | undef | If defined, hold string elements of paths we want to NOT log if we have logging enabled (e.g. /assets or /public, etc).  Path compares are done in a "starts with" manner so something like /public would exclude anything starting with /public |
+| secret | string or array | yes | -- | Mojolicious required string for signing - can be string or array |
+| admin_user | string | yes | -- | Email of default admin user to seed app bootstrap with (NOTE: if bootstrapping does not find this account username/email, then it will be created everytime on bootstrap.  If you dont want to use the account, then let it get created, then go in and disable it.  Deleting it will make it get RECREATED on next app invocation. |
+| admin_pass | string | yes | -- | password to go along with the default admin account - note: does not get subjected to the password complexity rules |
+| db_type | 'pg' or 'sqlite' | no | undef | You're using Postgres or Sqlite.  If not defined then app will use an in-memory sqlite database (same as used during unit tests) |
+| db_uri | string | maybe | undef | If you're using Postgres then this is needed - format `postgresql://username:password@host:port/db_name` 
+, otherwise this field isn't required.  For persistent SQLite databases, the file named 'data.db' at the same directory level will be used/created |
+| cookie_name | string | no | 'mojolicious' | Name of the session cookie to save as |
+| strip_headers_to_client | array | no | undef | List of strings representing names of headers (case insensitive) to strip on response prior to sending back to client |
+| jwt_secret | string | yes | -- | Requires min of one character.  This is the string used to sign the JSON Web Tokens (JWTs) |
+| routes | object | yes | -- | Routing specs (see below) |
+| password_valid_days | number | yes | -- | Number of days a password is valid for until forced to change it |
+| password_complexity | object | yes | -- | Password complexity rules.  Object with fields: `min_length` (required number), `alphas` (optional numeric field for minimum number of alphabet characters), `numbers` (optional numeric field for minimum number of numbers), `specials` (optional numeric field for minimum number of non-alphanumeric chars), `spaces` (required boolean field to indicate whether whitespace allowed in password) |
+| default_route | object | yes | -- | The default routing spec to fall back to if request path does not match any of the routes above |
+| test | boolean | no | undef | NOT FOR PROD USE.  Used during unit tests.  Forces app to use in-mem sqlite database. |
+| config_override | boolean | no | undef | NOT FOR PROD USE.  Used by Mojolicious in unit tests to override default config |
+ 
 
 ### Routing Section Fields
 

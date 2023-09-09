@@ -46,7 +46,7 @@ You can provide your own config file (name it `private.json` since thats already
 | requires_login | boolean | no | true | Whether requests that match this route require a valid, logged-in user.  Omitting this field will imply the route requires a logged-in user |
 | jwt_claims | object | no | undef | Object/Hash of claims (key is the claim name) and value is a string or array of strings that will concatenate.  Special strings prefixed with ':' will attempt to retrieve that value from the logged-in user record.  Only certain fields are allowed (e.g. password, any secrets, etc wont be allowed and will just not get resolved).  Use array format if you want to do something complex like [ 'My ', 'name ', 'is ', ':firstName' ] would resolve to `My name is XXXXXX` |
 | other_headers | object | no | undef | Object/Hash of other headers to add to the about-to-be-proxied request.  Format is header name is the hash key, and the value is the string to which assign to it. There are just static strings, no interpretation etc. |
-| transforms | array | no | undef | Array of Objects/Hashes of shape: `{ action => { search: <regex>, replace: <value> }}`. This will run for each response and do the appropriate search and replace. | 
+| transforms | array | no | undef | Array of Objects/Hashes of shape: `[{ path => <string>, action => { search: <regex>, replace: <value> }}]`. If the `path` key is omitted, then the transform action will run for each response who's request matches its route spec and do the appropriate search and replace.  Otherwise if the path matches (via regex) the value of the path `key`, then only then will the search and replace happen. | 
 
 ### Cookbook and Recipes
 
